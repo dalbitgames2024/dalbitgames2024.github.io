@@ -41,7 +41,7 @@
 <p>매일 복습 알림은 휴대폰 안에서 예약되며 어떤 정보도 밖으로 보내지 않습니다. 안드로이드 13 이상에서는 이용자가 허락할 때만 알림 권한을 사용합니다. 휴대폰을 다시 켜도 알림이 이어지도록 부팅 완료 신호를 받습니다. 알림은 앱 설정이나 휴대폰 설정에서 끌 수 있습니다.</p>
 
 <h2>5. 광고</h2>
-<p>앱에는 Google AdMob 광고(배너·전면)가 나옵니다. 광고는 첫 복습을 마친 뒤부터 나오고, 광고 제거를 구매하면 나오지 않습니다. 광고를 보여 주고 성과를 재기 위해 Google AdMob이 광고 ID 등 기기 식별자, 기기 정보(기기 종류, 운영체제 버전 등), IP 주소, 광고 이용 기록을 수집·이용할 수 있으며, 이는 개발자가 아니라 Google이 처리합니다. 노트의 내용(글·사진)은 광고에 쓰이지 않습니다.</p>
+<p>앱에는 Google AdMob 광고(배너·전면)가 나옵니다. 광고는 첫 복습을 마친 뒤부터 나오고, 광고 제거를 구매하면 나오지 않습니다. 광고를 보여 주고 성과를 재며 분석하고 부정 행위(사기)를 막기 위해 Google AdMob이 광고 ID 등 기기 식별자, 기기 정보(기기 종류, 운영체제 버전 등), IP 주소와 이로 추정한 대략적인 위치, 광고 이용 기록 등 앱 상호작용, 앱·SDK 성능 진단(비정상 종료 로그 포함)을 수집·이용할 수 있으며, 이는 개발자가 아니라 Google이 처리합니다. 노트의 내용(글·사진)은 광고에 쓰이지 않습니다.</p>
 <ul>
 <li><b>동의 창</b>: 유럽 경제 지역(EEA)·영국·미국 일부 주처럼 법이 동의나 선택을 요구하는 지역에서는 Google의 동의 창(UMP)이 나옵니다. 이미 고른 선택은 앱 설정의 "광고 개인정보 옵션"에서 다시 고를 수 있습니다(필요한 지역에서만 보입니다).</li>
 <li><b>광고 ID</b>: 광고를 위해 안드로이드 광고 ID(<code>AD_ID</code> 권한)를 사용합니다. 휴대폰 설정에서 광고 ID를 삭제하거나 개인 맞춤 광고를 끌 수 있습니다.</li>
@@ -49,10 +49,10 @@
 <p>이 정보의 처리는 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>과 <a href="https://policies.google.com/technologies/ads">Google의 광고 기술 안내</a>를 따릅니다.</p>
 
 <h2>6. 광고 제거 결제</h2>
-<p>광고 제거(한 번 결제)는 Google Play 결제가 처리합니다. 개발자는 카드 번호 등 결제 정보를 받지 않으며, 구매 여부를 확인하기 위해 Google Play가 제공하는 구매 내역만 휴대폰에서 확인합니다. 휴대폰에는 광고 제거를 샀는지 여부만 저장합니다. Google Play 결제 라이브러리는 안정적인 결제를 위해 진단 기록을 Google에 보낼 수 있습니다.</p>
+<p>광고 제거(한 번 결제)는 Google Play 결제가 처리합니다. 개발자는 카드 번호 등 결제 정보를 받지 않으며, 구매 여부를 확인하기 위해 Google Play가 제공하는 구매 내역만 휴대폰에서 확인합니다. 휴대폰에는 광고 제거를 샀는지 여부만 저장합니다. 구매 내역은 광고 제거 기능을 제공하는 데에만 쓰이며 개발자의 서버로 보내지지 않습니다. Google Play 결제 라이브러리는 안정적인 결제를 위해 진단 기록을 Google에 보낼 수 있습니다.</p>
 
 <h2>7. 분석 및 오류 보고</h2>
-<p>개발자는 별도의 분석·오류 보고 도구를 앱에 넣지 않았습니다. 앞의 5·6항에 적은 Google 광고·결제 기능을 제외하면 이용 기록을 모으지 않습니다.</p>
+<p>개발자는 별도의 분석·오류 보고 도구를 앱에 넣지 않았습니다. 앞의 5·6항에 적은 Google 광고·결제 기능(광고 이용 기록과 앱 성능 진단·비정상 종료 로그 포함)을 제외하면 이용 기록을 모으지 않습니다.</p>
 
 <h2>8. 앱이 쓰는 권한</h2>
 <ul>
@@ -98,7 +98,7 @@
 <p>The daily review reminder is scheduled on your phone and sends no information anywhere. On Android 13 and later, the notification permission is used only if you allow it. The App receives the boot-completed signal so that the reminder continues after your phone restarts. You can turn reminders off in the App settings or your phone settings.</p>
 
 <h2>5. Ads</h2>
-<p>The App shows Google AdMob ads (banner and interstitial). Ads start after your first review and are not shown if you buy Remove Ads. To show ads and measure their performance, Google AdMob may collect and use your advertising ID and other device identifiers, device information (such as device type and OS version), IP address and ad interaction data. This is processed by Google, not by us. The contents of your notes (text and photos) are never used for ads.</p>
+<p>The App shows Google AdMob ads (banner and interstitial). Ads start after your first review and are not shown if you buy Remove Ads. To show ads, measure their performance, run analytics and prevent fraud and abuse, Google AdMob may collect and use your advertising ID and other device identifiers, device information (such as device type and OS version), IP address and the approximate location inferred from it, app interactions such as ad interaction data, and app and SDK performance diagnostics (including crash logs). This is processed by Google, not by us. The contents of your notes (text and photos) are never used for ads.</p>
 <ul>
 <li><b>Consent form</b>: In regions where the law requires consent or a choice, such as the European Economic Area (EEA), the United Kingdom and some U.S. states, Google's consent form (UMP) is shown. You can change your choice later in the App settings under "Ad privacy options" (shown only in regions where it applies).</li>
 <li><b>Advertising ID</b>: The App uses the Android advertising ID (<code>AD_ID</code> permission) for ads. You can delete the advertising ID or turn off ad personalization in your phone settings.</li>
@@ -106,10 +106,10 @@
 <p>This information is handled under the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads">how Google uses information from sites or apps that use its services</a>.</p>
 
 <h2>6. Remove Ads purchase</h2>
-<p>The Remove Ads purchase (a one-time payment) is processed by Google Play Billing. We never receive your card number or other payment details. To confirm a purchase, the App only checks the purchase history provided by Google Play on your phone. The phone stores only whether you have bought Remove Ads. The Google Play Billing library may send diagnostic logs to Google to keep payments reliable.</p>
+<p>The Remove Ads purchase (a one-time payment) is processed by Google Play Billing. We never receive your card number or other payment details. To confirm a purchase, the App only checks the purchase history provided by Google Play on your phone. The phone stores only whether you have bought Remove Ads. Purchase history is used only to provide the Remove Ads feature and is never sent to a server of ours. The Google Play Billing library may send diagnostic logs to Google to keep payments reliable.</p>
 
 <h2>7. Analytics and error reporting</h2>
-<p>We have not put any separate analytics or error reporting tool in the App. Apart from the Google ads and billing features described in sections 5 and 6, we do not collect usage data.</p>
+<p>We have not put any separate analytics or error reporting tool in the App. Apart from the Google ads and billing features described in sections 5 and 6 (including ad interaction data, performance diagnostics and crash logs), we do not collect usage data.</p>
 
 <h2>8. Permissions the App uses</h2>
 <ul>
@@ -155,7 +155,7 @@
 <p>毎日の復習の通知は端末内で予約され、情報を外部に送信することはありません。Android 13 以上では、お客様が許可した場合にのみ通知の権限を使います。端末を再起動しても通知が続くように、起動完了の信号を受け取ります。通知はアプリの設定または端末の設定でオフにできます。</p>
 
 <h2>5. 広告</h2>
-<p>本アプリでは Google AdMob の広告（バナー・インタースティシャル）が表示されます。広告は最初の復習を終えたあとから表示され、広告削除を購入すると表示されません。広告の配信と効果測定のため、Google AdMob が広告 ID などの端末識別子、端末情報（端末の種類、OS のバージョンなど）、IP アドレス、広告の利用記録を収集・利用することがあります。これは開発者ではなく Google が処理します。ノートの内容（文章・写真）が広告に使われることはありません。</p>
+<p>本アプリでは Google AdMob の広告（バナー・インタースティシャル）が表示されます。広告は最初の復習を終えたあとから表示され、広告削除を購入すると表示されません。広告の配信、効果測定、分析、不正行為（詐欺）の防止のため、Google AdMob が広告 ID などの端末識別子、端末情報（端末の種類、OS のバージョンなど）、IP アドレスとそこから推定されるおおよその位置情報、広告の利用記録などのアプリ操作、アプリと SDK のパフォーマンス診断（クラッシュログを含む）を収集・利用することがあります。これは開発者ではなく Google が処理します。ノートの内容（文章・写真）が広告に使われることはありません。</p>
 <ul>
 <li><b>同意フォーム</b>：欧州経済領域（EEA）、英国、米国の一部の州など、法令で同意や選択が求められる地域では、Google の同意フォーム（UMP）が表示されます。選択したあとでも、アプリの設定の「Ad privacy options」（広告のプライバシー オプション）で選び直せます（必要な地域でのみ表示されます）。</li>
 <li><b>広告 ID</b>：広告のために Android の広告 ID（<code>AD_ID</code> 権限）を使用します。端末の設定で広告 ID を削除したり、パーソナライズ広告をオフにしたりできます。</li>
@@ -163,10 +163,10 @@
 <p>これらの情報は <a href="https://policies.google.com/privacy">Google プライバシーポリシー</a>および <a href="https://policies.google.com/technologies/ads">Google の広告に関する説明</a>に従って取り扱われます。</p>
 
 <h2>6. 広告削除の決済</h2>
-<p>広告削除（1回払い）の決済は Google Play 決済が処理します。開発者はカード番号などの決済情報を受け取りません。購入の確認のため、Google Play が提供する購入履歴を端末内で確認するだけです。端末には、広告削除を購入したかどうかだけを保存します。Google Play 決済ライブラリは、決済を安定して行うため、診断ログを Google に送信することがあります。</p>
+<p>広告削除（1回払い）の決済は Google Play 決済が処理します。開発者はカード番号などの決済情報を受け取りません。購入の確認のため、Google Play が提供する購入履歴を端末内で確認するだけです。端末には、広告削除を購入したかどうかだけを保存します。購入履歴は広告削除の機能を提供するためにのみ使われ、開発者のサーバーには送られません。Google Play 決済ライブラリは、決済を安定して行うため、診断ログを Google に送信することがあります。</p>
 
 <h2>7. 分析とエラー報告</h2>
-<p>開発者は、独自の分析ツールやエラー報告ツールを本アプリに組み込んでいません。上記5・6の Google の広告・決済機能を除き、利用状況のデータは収集しません。</p>
+<p>開発者は、独自の分析ツールやエラー報告ツールを本アプリに組み込んでいません。上記5・6の Google の広告・決済機能（広告の利用記録、パフォーマンス診断、クラッシュログを含む）を除き、利用状況のデータは収集しません。</p>
 
 <h2>8. 本アプリが使用する権限</h2>
 <ul>
