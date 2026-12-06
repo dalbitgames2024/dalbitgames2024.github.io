@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>암기노트 · Again Note</title>
+<meta name="description" content="사진을 찍고 외울 곳을 칠해 가리는 복습 노트. Photo flashcards: color over the answers, and review on a spaced schedule. Notes stay only on your phone.">
+<meta property="og:title" content="암기노트 · Again Note">
+<meta property="og:description" content="사진을 찍고 외울 곳을 칠해 가리는 복습 노트">
+<meta property="og:image" content="https://dalbitgames2024.github.io/assets/games/again-banner.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>
+window.I18N = {
+  ko: {
+    "page.title": "암기노트 · Again Note",
+    "studio": "달빛 게임즈",
+    "name": "암기노트",
+    "tag": "사진을 찍고 외울 곳을 칠해 가리는 복습 노트",
+    "soon": "곧 출시",
+    "lead": "교과서나 노트를 사진으로 찍고, 외울 곳을 칠해서 가리면 바로 복습 카드가 돼요. 틀린 문제는 금방 다시 나오고, 맞힌 문제는 점점 더 천천히 나와요.",
+    "f.title": "암기노트의 좋은 점",
+    "f1.t": "칠해서 가리기", "f1.d": "사진을 자르고 돌린 뒤 붓이나 네모로 외울 곳을 칠해요. 가린 곳마다 번호가 붙어요. 사진 없이 문제와 답만 써도 돼요.",
+    "f2.t": "잊을 때쯤 다시", "f2.d": "복습 간격이 1일에서 1년까지 점점 길어져요. 정한 시간에 매일 복습 알림도 와요.",
+    "f3.t": "과목별 노트", "f3.d": "카테고리로 과목별 문제를 모아요. 국어·영어·수학이 기본이고 직접 더할 수도 있어요.",
+    "f4.t": "내 폰에만", "f4.d": "회원가입이나 로그인이 없고, 문제와 사진은 폰 밖으로 나가지 않아요. 인터넷이 없어도 써요.",
+    "free.title": "무료, 광고는 조금",
+    "free.body": "암기노트는 무료예요. 광고가 조금 나오고, 앱 안에서 한 번 응원해 주시면 광고가 사라져요. 노트는 이 폰에만 저장되고 백업이 없어서, 앱을 지우면 노트도 함께 지워져요.",
+    "back": "← 달빛 게임즈",
+    "privacy": "개인정보처리방침",
+    "terms": "이용약관",
+    "contact": "문의"
+  },
+  en: {
+    "page.title": "Again Note · Photo flashcards",
+    "studio": "Dalbit Games",
+    "name": "Again Note",
+    "tag": "Photo flashcards: color over the answers and review",
+    "soon": "Coming soon",
+    "lead": "Take a photo of a page, color over the words you need to memorize, and it becomes a review card. A question you miss comes back soon, and one you get right waits longer and longer.",
+    "f.title": "Why you'll love it",
+    "f1.t": "Color to hide", "f1.d": "Crop and rotate a photo, then color over what to hide with a brush or a box. Every hidden spot gets a number. You can also just type a question and an answer.",
+    "f2.t": "Back when you'd forget", "f2.d": "Review intervals grow from 1 day up to 1 year. A daily reminder arrives at the time you choose.",
+    "f3.t": "Notes by subject", "f3.d": "Keep each subject in its own category. English, Math and Science come ready, and you can add your own.",
+    "f4.t": "Only on your phone", "f4.d": "No account, no sign-up. Your questions and photos never leave your phone, and it works without internet.",
+    "free.title": "Free, with a few ads",
+    "free.body": "Again Note is free. It shows a few ads, and a one-time purchase in the app takes them away for good. Your notes are saved only on this phone and there is no backup, so if you delete the app, your notes are deleted too.",
+    "back": "← Dalbit Games",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "contact": "Contact"
+  },
+  ja: {
+    "page.title": "Again Note · 写真で覚える復習ノート",
+    "studio": "Dalbit Games",
+    "name": "Again Note",
+    "tag": "写真を撮って、覚えたいところをぬりつぶす復習ノート",
+    "soon": "近日公開",
+    "lead": "教科書やノートを写真に撮り、覚えたいところをぬって隠すと、すぐに復習カードになります。まちがえた問題はすぐにまた出て、正解した問題はだんだん間隔があいていきます。アプリの画面は英語と韓国語です。",
+    "f.title": "Again Note のいいところ",
+    "f1.t": "ぬって隠す", "f1.d": "写真を切り抜いて回転し、ブラシや四角で隠したいところをぬります。隠した場所には番号がつきます。写真なしで問題と答えを書くだけでもOKです。",
+    "f2.t": "忘れるころにもう一度", "f2.d": "復習の間隔は1日から1年まで少しずつのびます。決めた時間に毎日の復習通知も届きます。",
+    "f3.t": "教科ごとのノート", "f3.d": "カテゴリで教科ごとに問題をまとめられます。国語・英語・数学が入っていて、自分で追加もできます。",
+    "f4.t": "スマホの中だけ", "f4.d": "会員登録やログインはなく、問題と写真はスマホの外に出ません。インターネットがなくても使えます。",
+    "free.title": "無料、広告は少しだけ",
+    "free.body": "Again Note は無料です。広告が少し表示されますが、アプリ内で一度応援していただくと広告が消えます。ノートはこのスマホにだけ保存され、バックアップはないので、アプリを削除するとノートも消えます。",
+    "back": "← Dalbit Games",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "contact": "お問い合わせ"
+  }
+};
+</script>
+<script src="../assets/i18n.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="moon" aria-hidden="true"></span><span data-i18n="studio">달빛 게임즈</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="art"><img src="../assets/games/again-banner.jpg" alt="" width="1024" height="500"></div>
+    <div class="title">
+      <img class="icon" src="../assets/games/again-icon.png" alt="" width="96" height="96">
+      <h1 data-i18n="name">암기노트</h1>
+    </div>
+    <p class="tag" data-i18n="tag">사진을 찍고 외울 곳을 칠해 가리는 복습 노트</p>
+    <div class="cta">
+      <span class="btn" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8 1 .6l15.6-9a.7.7 0 0 0 0-1.2L5 2.2c-.5-.2-1 .1-1 .6Z"/></svg><span data-i18n="soon">곧 출시</span></span>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="lead" data-i18n="lead">교과서나 노트를 사진으로 찍고, 외울 곳을 칠해서 가리면 바로 복습 카드가 돼요. 틀린 문제는 금방 다시 나오고, 맞힌 문제는 점점 더 천천히 나와요.</p>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <h2 data-i18n="f.title">암기노트의 좋은 점</h2>
+    <div class="features">
+      <div class="feature"><div class="num">1·2·3</div><h3 data-i18n="f1.t">칠해서 가리기</h3><p data-i18n="f1.d">사진을 자르고 돌린 뒤 붓이나 네모로 외울 곳을 칠해요. 가린 곳마다 번호가 붙어요. 사진 없이 문제와 답만 써도 돼요.</p></div>
+      <div class="feature"><div class="num">↻</div><h3 data-i18n="f2.t">잊을 때쯤 다시</h3><p data-i18n="f2.d">복습 간격이 1일에서 1년까지 점점 길어져요. 정한 시간에 매일 복습 알림도 와요.</p></div>
+      <div class="feature"><div class="num">▤</div><h3 data-i18n="f3.t">과목별 노트</h3><p data-i18n="f3.d">카테고리로 과목별 문제를 모아요. 국어·영어·수학이 기본이고 직접 더할 수도 있어요.</p></div>
+      <div class="feature"><div class="num">⌂</div><h3 data-i18n="f4.t">내 폰에만</h3><p data-i18n="f4.d">회원가입이나 로그인이 없고, 문제와 사진은 폰 밖으로 나가지 않아요. 인터넷이 없어도 써요.</p></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <h2 data-i18n="free.title">무료, 광고는 조금</h2>
+    <p class="lead" data-i18n="free.body">암기노트는 무료예요. 광고가 조금 나오고, 앱 안에서 한 번 응원해 주시면 광고가 사라져요. 노트는 이 폰에만 저장되고 백업이 없어서, 앱을 지우면 노트도 함께 지워져요.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a href="../" data-i18n="back">← 달빛 게임즈</a>
+    <span><a href="privacy/" data-i18n="privacy">개인정보처리방침</a> · <a href="terms/" data-i18n="terms">이용약관</a> · <span data-i18n="contact">문의</span> <a href="mailto:dalbitgames2024@gmail.com">dalbitgames2024@gmail.com</a></span>
+  </div>
+</footer>
+</body>
+</html>
