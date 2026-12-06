@@ -41,7 +41,7 @@
 <p>매일 복습 알림은 휴대폰 안에서 예약되며 어떤 정보도 밖으로 보내지 않습니다. 안드로이드 13 이상에서는 이용자가 허락할 때만 알림 권한을 사용합니다. 휴대폰을 다시 켜도 알림이 이어지도록 부팅 완료 신호를 받습니다. 알림은 앱 설정이나 휴대폰 설정에서 끌 수 있습니다.</p>
 
 <h2>5. 광고</h2>
-<p>앱에는 Google AdMob 광고(배너·전면)가 나옵니다. 광고는 첫 복습을 마친 뒤부터 나오고, 광고 제거를 구매하면 나오지 않습니다. 광고를 보여 주고 성과를 재기 위해 Google AdMob이 광고 ID, 기기 정보(기기 종류, 운영체제 버전 등), IP 주소, 광고 이용 기록을 수집·이용할 수 있으며, 이는 개발자가 아니라 Google이 처리합니다. 노트의 내용(글·사진)은 광고에 쓰이지 않습니다.</p>
+<p>앱에는 Google AdMob 광고(배너·전면)가 나옵니다. 광고는 첫 복습을 마친 뒤부터 나오고, 광고 제거를 구매하면 나오지 않습니다. 광고를 보여 주고 성과를 재기 위해 Google AdMob이 광고 ID 등 기기 식별자, 기기 정보(기기 종류, 운영체제 버전 등), IP 주소, 광고 이용 기록을 수집·이용할 수 있으며, 이는 개발자가 아니라 Google이 처리합니다. 노트의 내용(글·사진)은 광고에 쓰이지 않습니다.</p>
 <ul>
 <li><b>동의 창</b>: 유럽 경제 지역(EEA)·영국·미국 일부 주처럼 법이 동의나 선택을 요구하는 지역에서는 Google의 동의 창(UMP)이 나옵니다. 이미 고른 선택은 앱 설정의 "광고 개인정보 옵션"에서 다시 고를 수 있습니다(필요한 지역에서만 보입니다).</li>
 <li><b>광고 ID</b>: 광고를 위해 안드로이드 광고 ID(<code>AD_ID</code> 권한)를 사용합니다. 휴대폰 설정에서 광고 ID를 삭제하거나 개인 맞춤 광고를 끌 수 있습니다.</li>
@@ -58,11 +58,11 @@
 <ul>
 <li><b>알림(POST_NOTIFICATIONS)</b>: 매일 복습 알림, 이용자가 허락할 때만 씁니다.</li>
 <li><b>부팅 완료 신호(RECEIVE_BOOT_COMPLETED)</b>: 폰을 다시 켠 뒤 복습 알림을 다시 예약합니다.</li>
-<li><b>인터넷·네트워크 상태(INTERNET, ACCESS_NETWORK_STATE) 등</b>: Google 광고·결제 기능이 쓰며, 앱의 노트는 이 권한으로 보내지 않습니다.</li>
+<li><b>인터넷·네트워크 상태(INTERNET, ACCESS_NETWORK_STATE), 기본 휴대폰 상태(READ_BASIC_PHONE_STATE), 절전 해제(WAKE_LOCK), 포그라운드 서비스(FOREGROUND_SERVICE)</b>: Google 광고·결제 기능과 그것이 쓰는 작업 관리 라이브러리가 씁니다. 앱은 이 권한으로 노트를 보내지 않습니다.</li>
 <li><b>광고 ID(AD_ID)</b>: Google 광고가 씁니다. 5항을 보세요.</li>
 <li><b>Google Play 결제(BILLING)</b>: 광고 제거 결제에 씁니다.</li>
 </ul>
-<p>카메라, 사진·저장 공간, 위치, 연락처, 마이크 권한은 쓰지 않습니다.</p>
+<p>카메라, 사진·저장 공간, 위치, 연락처, 마이크 권한은 쓰지 않습니다. 이 밖에 앱 안에서만 쓰는 내부 권한이 하나 있습니다.</p>
 
 <h2>9. 백업·보관·삭제</h2>
 <p>앱에는 백업 기능이 없고 안드로이드 클라우드 자동 백업도 꺼 두었습니다. 그래서 앱을 지우거나 휴대폰을 초기화하면 노트를 되살릴 수 없습니다. 안드로이드 12 이상에서 휴대폰을 바꿀 때 케이블 등으로 하는 기기 간 이동을 쓰면 노트가 새 휴대폰으로 옮겨질 수 있으며, 이때도 개발자에게 전달되는 것은 없습니다. 앱 안에서 문제를 지우면 그 사진도 함께 지워지고, 과목을 지우면 그 안의 문제는 지워지지 않고 미분류로 옮겨집니다. 개발자가 가진 이용자 정보가 없어 따로 지울 것은 없지만, 광고·결제에 관한 문의는 아래 메일로 받습니다.</p>
@@ -98,7 +98,7 @@
 <p>The daily review reminder is scheduled on your phone and sends no information anywhere. On Android 13 and later, the notification permission is used only if you allow it. The App receives the boot-completed signal so that the reminder continues after your phone restarts. You can turn reminders off in the App settings or your phone settings.</p>
 
 <h2>5. Ads</h2>
-<p>The App shows Google AdMob ads (banner and interstitial). Ads start after your first review and are not shown if you buy Remove Ads. To show ads and measure their performance, Google AdMob may collect and use your advertising ID, device information (such as device type and OS version), IP address and ad interaction data. This is processed by Google, not by us. The contents of your notes (text and photos) are never used for ads.</p>
+<p>The App shows Google AdMob ads (banner and interstitial). Ads start after your first review and are not shown if you buy Remove Ads. To show ads and measure their performance, Google AdMob may collect and use your advertising ID and other device identifiers, device information (such as device type and OS version), IP address and ad interaction data. This is processed by Google, not by us. The contents of your notes (text and photos) are never used for ads.</p>
 <ul>
 <li><b>Consent form</b>: In regions where the law requires consent or a choice, such as the European Economic Area (EEA), the United Kingdom and some U.S. states, Google's consent form (UMP) is shown. You can change your choice later in the App settings under "Ad privacy options" (shown only in regions where it applies).</li>
 <li><b>Advertising ID</b>: The App uses the Android advertising ID (<code>AD_ID</code> permission) for ads. You can delete the advertising ID or turn off ad personalization in your phone settings.</li>
@@ -115,11 +115,11 @@
 <ul>
 <li><b>Notifications (POST_NOTIFICATIONS)</b>: for the daily review reminder, only if you allow it.</li>
 <li><b>Boot completed signal (RECEIVE_BOOT_COMPLETED)</b>: to schedule the review reminder again after your phone restarts.</li>
-<li><b>Internet and network state (INTERNET, ACCESS_NETWORK_STATE) and similar</b>: used by Google's ads and billing features. Your notes are not sent through them by the App.</li>
+<li><b>Internet and network state (INTERNET, ACCESS_NETWORK_STATE), basic phone state (READ_BASIC_PHONE_STATE), wake lock (WAKE_LOCK) and foreground service (FOREGROUND_SERVICE)</b>: used by Google's ads and billing features and the background-work library they use. The App does not send your notes through them.</li>
 <li><b>Advertising ID (AD_ID)</b>: used by Google ads. See section 5.</li>
 <li><b>Google Play Billing (BILLING)</b>: for the Remove Ads purchase.</li>
 </ul>
-<p>The App does not use camera, photo or storage, location, contacts or microphone permissions.</p>
+<p>The App does not use camera, photo or storage, location, contacts or microphone permissions. It also has one internal permission that is used only inside the App.</p>
 
 <h2>9. Backup, retention and deletion</h2>
 <p>The App has no backup feature, and Android cloud auto backup is turned off. If you uninstall the App or reset your phone, your notes cannot be restored. On Android 12 and later, if you use device-to-device transfer (for example by cable) when switching phones, your notes may be moved to the new phone; nothing is sent to us in that case either. When you delete a problem in the App, its photos are deleted too; when you delete a subject, its problems are not deleted but moved to Uncategorized. We hold no information about you, so there is nothing for us to delete, but you can contact us by email about ads and purchases.</p>
@@ -155,7 +155,7 @@
 <p>毎日の復習の通知は端末内で予約され、情報を外部に送信することはありません。Android 13 以上では、お客様が許可した場合にのみ通知の権限を使います。端末を再起動しても通知が続くように、起動完了の信号を受け取ります。通知はアプリの設定または端末の設定でオフにできます。</p>
 
 <h2>5. 広告</h2>
-<p>本アプリでは Google AdMob の広告（バナー・インタースティシャル）が表示されます。広告は最初の復習を終えたあとから表示され、広告削除を購入すると表示されません。広告の配信と効果測定のため、Google AdMob が広告 ID、端末情報（端末の種類、OS のバージョンなど）、IP アドレス、広告の利用記録を収集・利用することがあります。これは開発者ではなく Google が処理します。ノートの内容（文章・写真）が広告に使われることはありません。</p>
+<p>本アプリでは Google AdMob の広告（バナー・インタースティシャル）が表示されます。広告は最初の復習を終えたあとから表示され、広告削除を購入すると表示されません。広告の配信と効果測定のため、Google AdMob が広告 ID などの端末識別子、端末情報（端末の種類、OS のバージョンなど）、IP アドレス、広告の利用記録を収集・利用することがあります。これは開発者ではなく Google が処理します。ノートの内容（文章・写真）が広告に使われることはありません。</p>
 <ul>
 <li><b>同意フォーム</b>：欧州経済領域（EEA）、英国、米国の一部の州など、法令で同意や選択が求められる地域では、Google の同意フォーム（UMP）が表示されます。選択したあとでも、アプリの設定の「Ad privacy options」（広告のプライバシー オプション）で選び直せます（必要な地域でのみ表示されます）。</li>
 <li><b>広告 ID</b>：広告のために Android の広告 ID（<code>AD_ID</code> 権限）を使用します。端末の設定で広告 ID を削除したり、パーソナライズ広告をオフにしたりできます。</li>
@@ -172,11 +172,11 @@
 <ul>
 <li><b>通知（POST_NOTIFICATIONS）</b>：毎日の復習の通知に使います。お客様が許可した場合のみです。</li>
 <li><b>起動完了の信号（RECEIVE_BOOT_COMPLETED）</b>：端末の再起動後に復習の通知を予約し直します。</li>
-<li><b>インターネット・ネットワーク状態（INTERNET、ACCESS_NETWORK_STATE）など</b>：Google の広告・決済機能が使います。本アプリはこの権限でノートを送信しません。</li>
+<li><b>インターネット・ネットワーク状態（INTERNET、ACCESS_NETWORK_STATE）、基本的な端末状態（READ_BASIC_PHONE_STATE）、スリープ防止（WAKE_LOCK）、フォアグラウンドサービス（FOREGROUND_SERVICE）</b>：Google の広告・決済機能と、それが使うバックグラウンド処理ライブラリが使います。本アプリはこれらの権限でノートを送信しません。</li>
 <li><b>広告 ID（AD_ID）</b>：Google の広告が使います。5をご覧ください。</li>
 <li><b>Google Play 決済（BILLING）</b>：広告削除の決済に使います。</li>
 </ul>
-<p>カメラ、写真・ストレージ、位置情報、連絡先、マイクの権限は使用しません。</p>
+<p>カメラ、写真・ストレージ、位置情報、連絡先、マイクの権限は使用しません。このほか、本アプリ内でのみ使う内部用の権限が1つあります。</p>
 
 <h2>9. バックアップ・保存・削除</h2>
 <p>本アプリにはバックアップ機能がなく、Android のクラウド自動バックアップもオフにしています。そのため、本アプリを削除したり端末を初期化したりすると、ノートを復元できません。Android 12 以上で機種変更の際にケーブルなどによる端末間のデータ移行を使うと、ノートが新しい端末に移されることがありますが、このときも開発者に送られるものはありません。アプリ内で問題を削除するとその写真も一緒に削除され、科目を削除してもその中の問題は削除されず「未分類」に移されます。開発者が保有するお客様の情報はないため、削除するものはありませんが、広告や購入に関するお問い合わせは下記のメールで受け付けます。</p>
