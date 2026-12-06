@@ -48,7 +48,8 @@ a { color: var(--accent); }
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-size: 1.25rem; color: var(--fg); text-decoration: none; white-space: nowrap; }
-.brand .moon { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe9a8, #f3b84a); box-shadow: inset -6px -3px 0 0 #e09a2f; flex: none; }
+/* 달 로고: 졸린 초승달 그림(assets/moon-s.png 64px = 32px 2배) */
+.brand .moon { width: 32px; height: 32px; flex: none; }
 .langs { display: flex; gap: 4px; background: var(--bg-soft); padding: 4px; border-radius: 999px; }
 .langs button { border: 0; background: none; color: var(--muted); font: 600 0.85rem var(--font-body); padding: 6px 10px; border-radius: 999px; cursor: pointer; }
 .langs button[aria-pressed="true"] { background: var(--card); color: var(--fg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
@@ -97,9 +98,10 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: 1.25;
 .trail-end.start { width: 56px; }
 .trail-end.now { width: 72px; }
 .trail-end .lbl { position: absolute; top: calc(50% + 12px); white-space: nowrap; }
-.trail-end.now .lbl { top: calc(50% + 28px); color: var(--fg); font-family: var(--font-head); font-size: 1rem; }
+.trail-end.now .lbl { top: calc(50% + 32px); color: var(--fg); font-family: var(--font-head); font-size: 1rem; }
 .trail-end .pin { width: 12px; height: 12px; border-radius: 50%; background: var(--road); }
-.trail-end .moon { position: relative; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe9a8, #f3b84a); box-shadow: inset -12px -6px 0 0 #e09a2f, 0 0 22px 6px rgba(255, 200, 90, 0.45); }
+/* "현재" 달: 같은 그림 큰 판(assets/moon-l.png 112px = 56px 2배), 빛은 모양을 따르는 drop-shadow */
+.trail-end .moon { width: 56px; height: 56px; filter: drop-shadow(0 0 10px rgba(255, 200, 90, 0.75)); }
 .trail-list { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
 .trail-list li { position: relative; height: 300px; }
 /* 길 위의 점과 정거장으로 가는 짧은 점선 */
@@ -175,7 +177,7 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: 1.25;
 @keyframes trail-draw-y { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes trail-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes trail-pop { 0% { opacity: 0; scale: 0.6; } 70% { opacity: 1; scale: 1.05; } 100% { opacity: 1; scale: 1; } }
-@keyframes trail-glow { 50% { box-shadow: inset -12px -6px 0 0 #e09a2f, 0 0 34px 14px rgba(255, 200, 90, 0.7); } }
+@keyframes trail-glow { 50% { filter: drop-shadow(0 0 18px rgba(255, 200, 90, 1)); } }
 @keyframes trail-float { 50% { translate: 0 -2px; } }
 @media (prefers-reduced-motion: no-preference) and (max-width: 959px) {
   /* 세로 길은 아래(시작)에서 위(현재)로 그려지고, 정거장은 길 쪽(왼쪽·오른쪽)에서 커진다 */
