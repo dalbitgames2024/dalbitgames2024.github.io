@@ -155,6 +155,43 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: 1.25;
   .trail-list .sep { display: none; }
   .trail-list .ev { max-width: none; text-align: inherit; }
 }
+/* 걸어온 길 연출(작음, 한 번): 길이 시작 쪽부터 그려지고(1.2초), 정거장이 옛날 차례로 톡, 끝에 달이 한 번 빛난다.
+   숨김은 trail.js가 붙이는 .will-reveal 아래에만 있어 스크립트가 없거나 움직임 줄이기면 처음부터 다 보인다.
+   정거장 i(--i, 0부터)의 지연 = 0.2초 + i x 0.17초: 길이 일정한 빠르기(linear)로 그려지므로 길이 그 점을 지날 때 톡 나온다. */
+@media (prefers-reduced-motion: no-preference) {
+  .trail.will-reveal:not(.is-visible) .trail-road::before { clip-path: inset(0 100% 0 0); }
+  .trail.will-reveal:not(.is-visible) :is(.trail-list .st, .trail-end .pin, .trail-end .lbl, .trail-end .moon),
+  .trail.will-reveal:not(.is-visible) .trail-list li::before,
+  .trail.will-reveal:not(.is-visible) .trail-list li::after { opacity: 0; }
+  .trail.is-visible .trail-road::before { animation: trail-draw-x 1.2s linear both; }
+  .trail.is-visible .trail-end.start > * { animation: trail-fade 0.3s ease-out both; }
+  .trail.is-visible .trail-list li::before { animation: trail-pop 0.35s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(0.2s + var(--i, 0) * 0.17s); }
+  .trail.is-visible .trail-list li::after { animation: trail-fade 0.25s ease-out both; animation-delay: calc(0.28s + var(--i, 0) * 0.17s); }
+  .trail.is-visible .trail-list .st { animation: trail-pop 0.45s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: calc(0.32s + var(--i, 0) * 0.17s); }
+  .trail.is-visible .trail-end.now .moon { animation: trail-pop 0.45s cubic-bezier(.3, 1.6, .5, 1) 1.15s both, trail-glow 0.9s ease-out 1.3s; }
+  .trail.is-visible .trail-end.now .lbl { animation: trail-fade 0.3s ease-out 1.3s both; }
+  /* 팝은 길 쪽에서 커지게(transform은 자리 잡기에 쓰므로 scale 속성으로) */
+  .trail-list .up .st { transform-origin: 50% 100%; }
+  .trail-list .down .st { transform-origin: 50% 0; }
+  /* 마우스·포커스를 올리면 아이콘이 살짝 뜸, "곧 출시"는 천천히 둥실 */
+  .trail-list .ico img { transition: translate 0.2s ease-out, box-shadow 0.2s ease-out; }
+  .trail-list li:is(:hover, :focus-within) .ico img { translate: 0 -3px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18); }
+  .trail-list .soon { display: inline-block; animation: trail-float 3s ease-in-out infinite; }
+}
+@keyframes trail-draw-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes trail-draw-y { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes trail-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes trail-pop { 0% { opacity: 0; scale: 0.6; } 70% { opacity: 1; scale: 1.05; } 100% { opacity: 1; scale: 1; } }
+@keyframes trail-glow { 50% { box-shadow: inset -12px -6px 0 0 #e09a2f, 0 0 34px 14px rgba(255, 200, 90, 0.7); } }
+@keyframes trail-float { 50% { translate: 0 -2px; } }
+@media (prefers-reduced-motion: no-preference) and (max-width: 959px) {
+  /* 세로 길은 아래(시작)에서 위(현재)로 그려지고, 정거장은 길 쪽(왼쪽·오른쪽)에서 커진다 */
+  .trail.will-reveal:not(.is-visible) .trail-road::before { clip-path: inset(100% 0 0 0); }
+  .trail.is-visible .trail-road::before { animation-name: trail-draw-y; }
+  .trail-list :is(.app.down, .event.up) .st { transform-origin: 0 50%; }
+  .trail-list :is(.app.up, .event.down) .st { transform-origin: 100% 50%; }
+}
+
 /* 작은 폰: 길을 화면 가장자리 여백까지 넓혀 영어 이름이 한 줄에 들어가게 */
 @media (max-width: 420px) {
   .trail-road { margin-left: -8px; margin-right: -8px; }
