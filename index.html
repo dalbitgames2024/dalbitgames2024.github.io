@@ -22,10 +22,8 @@ window.I18N = {
     "page.title": "달빛 게임즈 · Dalbit Games",
     "studio": "달빛 게임즈",
     "trail.title": "걸어온 길",
-    "trail.sub": "작은 게임과 앱을 하나씩 내놓았어요.",
     "trail.start": "시작",
     "trail.now": "현재",
-    "trail.world": "전 세계 출시",
     "trail.d.2024-05": "2024.5",
     "trail.d.2024-07": "2024.7",
     "trail.d.2026-10": "2026.10",
@@ -43,10 +41,8 @@ window.I18N = {
     "page.title": "Dalbit Games",
     "studio": "Dalbit Games",
     "trail.title": "Our journey",
-    "trail.sub": "One small game or app at a time.",
     "trail.start": "Start",
     "trail.now": "Now",
-    "trail.world": "Now available worldwide",
     "trail.d.2024-05": "May 2024",
     "trail.d.2024-07": "Jul 2024",
     "trail.d.2026-10": "Oct 2026",
@@ -64,10 +60,8 @@ window.I18N = {
     "page.title": "Dalbit Games",
     "studio": "Dalbit Games",
     "trail.title": "これまでの歩み",
-    "trail.sub": "小さなゲームとアプリを、ひとつずつ。",
     "trail.start": "スタート",
     "trail.now": "いま",
-    "trail.world": "世界中で公開",
     "trail.d.2024-05": "2024年5月",
     "trail.d.2024-07": "2024年7月",
     "trail.d.2026-10": "2026年10月",
@@ -100,15 +94,12 @@ window.I18N = {
 
 <main class="wrap">
   <h1 class="sr" data-i18n="studio">달빛 게임즈</h1>
-  <!-- Release trail: stops in release order (oldest first). Wide screens draw a horizontal road (left = start,
+  <!-- Release trail: app stops in release order (oldest first). Wide screens draw a horizontal road (left = start,
        right = now); narrow screens a vertical one with the newest on top. Side classes are for the wide layout:
-       .up/.down. Narrow layout maps app .up -> left, app .down -> right, and event sides the other way round,
-       so stops keep alternating. To add a stop, add an <li> and flip the sides after it. -->
+       .up/.down; the narrow layout maps .up -> left, .down -> right, so stops keep alternating.
+       To add a stop: add an <li> with the next side, and set the column count in site.css (.trail-list). -->
   <section class="trail" aria-labelledby="trail-title">
-    <div class="trail-head">
-      <h2 id="trail-title" data-i18n="trail.title">걸어온 길</h2>
-      <p data-i18n="trail.sub">작은 게임과 앱을 하나씩 내놓았어요.</p>
-    </div>
+    <h2 id="trail-title" class="sr" data-i18n="trail.title">걸어온 길</h2>
     <div class="trail-road">
       <div class="trail-end start"><span class="pin" aria-hidden="true"></span><span class="lbl" data-i18n="trail.start">시작</span></div>
       <ol class="trail-list">
@@ -124,17 +115,11 @@ window.I18N = {
             <p class="label"><a class="name" href="flappy-whale/" data-i18n="whale.name">난다고래</a><span class="sep" aria-hidden="true">·</span><time datetime="2024-07" data-i18n="trail.d.2024-07">2024.7</time><a class="go" href="https://play.google.com/store/apps/details?id=com.EHUGames.FlappyWhale"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8 1 .6l15.6-9a.7.7 0 0 0 0-1.2L5 2.2c-.5-.2-1 .1-1 .6Z"/></svg><span class="sr" data-i18n="play">Google Play</span></a></p>
           </div>
         </li>
-        <li class="event down">
-          <div class="st"><span class="ev-dot" aria-hidden="true"></span><p class="ev"><span data-i18n="luck.name">운빨망겜</span> <span data-i18n="trail.world">전 세계 출시</span> <time class="sr" datetime="2026-10" data-i18n="trail.d.2026-10">2026.10</time></p></div>
-        </li>
         <li class="app up">
           <div class="st">
             <a class="ico" href="tidy-paws/" tabindex="-1" aria-hidden="true"><img src="assets/icon.png" alt="" width="60" height="60"></a>
             <p class="label"><a class="name" href="tidy-paws/" data-i18n="tidy.name">정리냥</a><span class="sep" aria-hidden="true">·</span><time datetime="2026-10" data-i18n="trail.d.2026-10">2026.10</time><a class="go" href="https://play.google.com/store/apps/details?id=com.DalbitGames.pushbox"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .5.5.8 1 .6l15.6-9a.7.7 0 0 0 0-1.2L5 2.2c-.5-.2-1 .1-1 .6Z"/></svg><span class="sr" data-i18n="play">Google Play</span></a></p>
           </div>
-        </li>
-        <li class="event up">
-          <div class="st"><span class="ev-dot" aria-hidden="true"></span><p class="ev"><span data-i18n="whale.name">난다고래</span> <span data-i18n="trail.world">전 세계 출시</span> <time class="sr" datetime="2026-10" data-i18n="trail.d.2026-10">2026.10</time></p></div>
         </li>
         <li class="app down">
           <div class="st">
